@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Proteinix</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      margin:0;
+      background:#f5f5f5;
+      text-align:center;
+    }
+
+    section {
+      padding:40px;
+      margin:20px;
+      background:white;
+      border-radius:10px;
+    }
+
+    h1 { color:#2e7d32; }
+
+    button {
+      padding:10px 20px;
+      margin:10px;
+      border:none;
+      background:#2e7d32;
+      color:white;
+      border-radius:20px;
+      cursor:pointer;
+    }
+
+    input, select {
+      padding:10px;
+      margin:10px;
+      width:200px;
+    }
+
+    .answer-box {
+      margin-top:20px;
+      padding:20px;
+      background:#e8f5e9;
+      border-radius:10px;
+    }
+  </style>
+
+</head>
+<body>
+
+<!-- INTRO -->
+<section>
+  <h1>Proteinix 💪</h1>
+
+  <h2>What is Protein?</h2>
+  <p>Protein helps build muscles, repair body tissues, and maintain health.</p>
+
+  <h3>Vegetarian Protein Foods</h3>
+  <p>Paneer, tofu, dal, chickpeas, peanuts, spinach, broccoli</p>
+</section>
+
+<!-- CALCULATOR -->
+<section>
+  <h2>Protein Calculator</h2>
+
+  <input type="number" id="weight" placeholder="Enter weight (kg)">
+  <br>
+
+  <select id="goal">
+    <option value="maintenance">Maintenance</option>
+    <option value="muscle">Muscle Gain</option>
+    <option value="weightloss">Weight Loss</option>
+  </select>
+
+  <br>
+
+  <select id="activity">
+    <option value="low">Low Activity</option>
+    <option value="moderate">Moderate</option>
+    <option value="high">High Activity</option>
+  </select>
+
+  <br>
+
+  <button onclick="calculate()">Calculate</button>
+
+  <h3 id="result"></h3>
+  <h3 id="calories"></h3>
+</section>
+
+<!-- DIET PLAN -->
+<section>
+  <h2>Diet Plan</h2>
+  <div id="diet"></div>
+</section>
+
+<!-- QUESTIONS -->
+<section>
+  <h2>Smart Nutrition Guide</h2>
+
+  <button onclick="showAnswer(0)">Protein Foods</button>
+  <button onclick="showAnswer(1)">Leafy Foods</button>
+  <button onclick="showAnswer(2)">Sprouts</button>
+  <button onclick="showAnswer(3)">Drinks</button>
+
+  <div id="answer" class="answer-box"></div>
+</section>
+
+<script>
+
+function calculate() {
+
+  let w = document.getElementById("weight").value;
+  let goal = document.getElementById("goal").value;
+  let activity = document.getElementById("activity").value;
+
+  if(!w){
+    alert("Enter weight");
+    return;
+  }
+
+  let proteinPerKg;
+
+  if(goal=="muscle") proteinPerKg = 1.2;
+  else if(goal=="weightloss") proteinPerKg = 0.8;
+  else proteinPerKg = 1.0;
+
+  if(activity=="high") proteinPerKg += 0.2;
+  if(activity=="low") proteinPerKg -= 0.1;
+
+  let protein = (w * proteinPerKg).toFixed(1);
+
+  let calories;
+  if(activity=="high") calories = w * 35;
+  else if(activity=="moderate") calories = w * 30;
+  else calories = w * 25;
+
+  document.getElementById("result").innerText = "Protein: " + protein + " g/day";
+  document.getElementById("calories").innerText = "Calories: " + calories + " kcal/day";
+
+  // DIET PLAN
+  let diet = "";
+
+  if(goal=="muscle"){
+    diet = "Breakfast: Milk + Banana<br>Lunch: Rice + Dal + Paneer<br>Dinner: Chapati + Tofu";
+  }
+  else if(goal=="weightloss"){
+    diet = "Breakfast: Oats<br>Lunch: Brown Rice + Dal<br>Dinner: Soup + Vegetables";
+  }
+  else{
+    diet = "Breakfast: Idli<br>Lunch: Rice + Dal<br>Dinner: Chapati + Paneer";
+  }
+
+  document.getElementById("diet").innerHTML = diet;
+}
+
+
+// QUESTIONS
+const answers = [
+"Paneer, tofu, dal, chickpeas are high protein foods.",
+"Spinach, broccoli, methi improve health.",
+"Sprouts are rich in protein and easy to digest.",
+"Milk, banana shake, peanut shake give energy."
+];
+
+function showAnswer(i){
+  document.getElementById("answer").innerText = answers[i];
+}
+
+</script>
+
+</body>
+</html>
